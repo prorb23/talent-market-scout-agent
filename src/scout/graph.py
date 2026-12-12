@@ -188,25 +188,34 @@ def fetch_postings(state: ScoutState) -> dict[str, Any]:
     country_code = plan.get("country_code", "in")
     days_old = plan.get("days_old", 30)
 
-    llm = build_gemini_llm()
-    llm_with_tools = llm.bind_tools([search_jobs])
+    primary_name = os.getenv("GEMINI_PRIMARY_MODEL", "gemini-3.5-flash")
+    fallback_name = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+
+    collected = list(state.get("postings", []))
+    errors = list(state.get("fetch_errors", []))
+    tool_calls: list[dict[str, Any]] = []
+
     instruction = (
         f"Call the search_jobs tool to gather postings for title_variants={variants}, "
         f"location='{location}', country_code='{country_code}', days_old={days_old}, max_results=50."
     )
-    ai_msg = llm_with_tools.invoke(
-        [
-            SystemMessage(content="You must invoke search_jobs for the requested variants."),
-            HumanMessage(content=instruction),
-        ]
-    )
+    for model_name in (primary_name, fallback_name):
+        try:
+            llm = build_gemini_llm(model_name)
+            llm_with_tools = llm.bind_tools([search_jobs])
+            ai_msg = llm_with_tools.invoke(
+                [
+                    SystemMessage(content="You must invoke search_jobs for the requested variants."),
+                    HumanMessage(content=instruction),
+                ]
+            )
+            tool_calls = getattr(ai_msg, "tool_calls", None) or []
+            break
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"Tool-call model {model_name} fallback: {type(exc).__name__}")
 
-    collected = list(state.get("postings", []))
-    errors = list(state.get("fetch_errors", []))
-
-    tool_calls = getattr(ai_msg, "tool_calls", None) or []
     if not tool_calls:
-        # Deterministic safety fallback if the model didn't emit a tool call
+        # Deterministic safety fallback if both models hit rate limit or emitted no tool call
         tool_calls = [
             {
                 "args": {

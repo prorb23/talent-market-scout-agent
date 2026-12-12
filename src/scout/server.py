@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.store.memory import InMemoryStore
@@ -62,19 +62,25 @@ def index():
 def start_run(req: StartRunRequest):
     thread_id = f"web-{uuid.uuid4().hex[:8]}"
     config = {"configurable": {"thread_id": thread_id}}
-    res = _graph.invoke(
-        {
-            "raw_request": req.raw_request,
-            "user_id": req.user_id,
-            "plan_approved": req.auto_approve_plan,
-        },
-        config=config,
-    )
-    return _format_response(thread_id, res)
+    try:
+        res = _graph.invoke(
+            {
+                "raw_request": req.raw_request,
+                "user_id": req.user_id,
+                "plan_approved": req.auto_approve_plan,
+            },
+            config=config,
+        )
+        return _format_response(thread_id, res)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @app.post("/api/resume")
 def resume_run(req: ResumeRunRequest):
     config = {"configurable": {"thread_id": req.thread_id}}
-    res = _graph.invoke(Command(resume=req.resume_value), config=config)
-    return _format_response(req.thread_id, res)
+    try:
+        res = _graph.invoke(Command(resume=req.resume_value), config=config)
+        return _format_response(req.thread_id, res)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
