@@ -24,7 +24,7 @@ flowchart TD
   1. `clarify_user`: Pauses when role or location is ambiguous (e.g. `"Engineer, Texas"`), asks 1–3 targeted questions, and resumes on the same `thread_id`.
   2. `approve_plan`: Optional second pause allowing the user to review or edit the search plan before querying the API.
 - **Real Jobs API Tool Calling (`@tool search_jobs`):** Bound to Gemini (`langchain-google-genai`). Uses **Adzuna Jobs API** (`ADZUNA_APP_ID` + `ADZUNA_APP_KEY`) with automatic **Arbeitnow** public API fallback, deduplication, and hourly/monthly-to-annual salary normalization.
-- **Parallel Batching & Fallback:** Uses LangGraph's **`Send` API** to split >200 postings into batches of 50, plus primary-to-fallback Gemini model retry (`gemini-2.5-flash` -> `gemini-2.0-flash`) on structured output errors.
+- **Parallel Batching & Fallback:** Uses LangGraph's **`Send` API** to split >200 postings into batches of 50, plus primary-to-fallback Gemini model retry (`gemini-3.5-flash` -> `gemini-3.5-flash-lite`) on structured output errors.
 - **CLI & Minimal FastAPI Web UI:** Interactive terminal runner (`src/scout/cli.py`) and browser UI (`src/scout/server.py` + `static/index.html`) that handle `interrupt()` pauses.
 
 ## Setup

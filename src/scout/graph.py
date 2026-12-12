@@ -27,7 +27,7 @@ BATCH_SIZE = 50
 
 def build_gemini_llm(model_name: str | None = None, temperature: float = 0.1) -> ChatGoogleGenerativeAI:
     """Create a Gemini chat model using GEMINI_API_KEY from environment."""
-    primary = model_name or os.getenv("GEMINI_PRIMARY_MODEL", "gemini-2.5-flash")
+    primary = model_name or os.getenv("GEMINI_PRIMARY_MODEL", "gemini-3.5-flash")
     api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
     return ChatGoogleGenerativeAI(
         model=primary,
@@ -42,8 +42,8 @@ def invoke_structured_with_fallback(
     llm_factory: Callable[[str | None], Any] = build_gemini_llm,
 ) -> Any:
     """Invoke primary Gemini model with structured output; fall back on malformed/transient error."""
-    primary_name = os.getenv("GEMINI_PRIMARY_MODEL", "gemini-2.5-flash")
-    fallback_name = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-2.0-flash")
+    primary_name = os.getenv("GEMINI_PRIMARY_MODEL", "gemini-3.5-flash")
+    fallback_name = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
     last_err: Exception | None = None
 
     for model in (primary_name, fallback_name):
@@ -80,9 +80,12 @@ def intake_request(state: ScoutState) -> dict[str, Any]:
         SystemMessage(
             content=(
                 "You are a Talent Market Scout intake router. Determine if the hiring request "
-                "specifies both a concrete role (e.g. 'Data Analyst', not just 'Engineer') and "
-                "a specific target location (e.g. 'Bangalore' or 'Austin, TX', not just a large state "
-                "like 'Texas'). If ambiguous, set is_clear=False and ask 1-3 concise clarifying questions."
+                "specifies both a concrete role (e.g. 'Data Analyst', 'Backend Software Engineer', "
+                "not just broad 'Engineer' or 'Manager') and a specific target city/metro "
+                "(e.g. 'Bangalore' or 'Austin, TX', not just a large state like 'Texas'). "
+                "Seniority, remote/on-site, and currency are OPTIONAL—do NOT ask clarifying questions "
+                "just for optional details when role and city are already clear. "
+                "If ambiguous, set is_clear=False and ask 1-3 concise clarifying questions."
             )
         ),
         HumanMessage(content=f"Hiring request: {raw}"),

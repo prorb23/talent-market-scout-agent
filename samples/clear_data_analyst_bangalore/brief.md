@@ -1,20 +1,20 @@
 # Talent Market Brief: Data Analyst (Bangalore)
 
 ## Summary
-Bangalore shows strong demand for Data Analysts across product and fintech employers, with 24 deduplicated postings analysed. SQL, Python, and Power BI appear in the majority of job descriptions.
+The demand for Data Analyst roles in Bangalore remains active with key employers like Constructor, Camunda, and Makersite GmbH competing for talent across 29 analysed postings. Salary transparency is low, with only 6.9% of postings disclosing compensation data, establishing a median annual salary of 1,275,000 INR. Core technical requirements focus heavily on analytics and data visualization capabilities including Power BI, SQL, and Excel.
 
 ## Hiring Outlook: **Competitive**
-> High employer demand in Bangalore means clear pay bands and SQL/BI-first titles improve apply conversion.
+> Strong employer competition in Bangalore combined with low salary transparency (6.9%) requires competitive positioning around core analytics tools.
 
 ## Evidence-Backed Insights
-- **[High Confidence | 24 postings]** 24 active postings found across top employers including Flipkart, Razorpay, and Swiggy.
-- **[Medium Confidence | 10 postings]** Median annual compensation among disclosed listings is INR 11,50,000 (middle 50%: INR 9,00,000 - INR 14,50,000; 41.7% salary disclosure).
-- **[High Confidence | 24 postings]** SQL (21 postings), Python (17 postings), and Power BI (14 postings) are the top requested skills.
+- **[High Confidence | 29 postings]** Top hiring employers in Bangalore for Data Analyst positions include Constructor, Camunda, Makersite GmbH, Euromonitor, and Roadsurfer.
+- **[High Confidence | 1 postings]** Primary skills required in postings include Power BI, SQL, and Excel.
+- **[High Confidence | 29 postings]** Salary transparency is low at 6.9% of postings, showing a median annual salary of 1,275,000 INR.
 
 ## Campaign Recommendations
-- **Suggested Job Title:** Data Analyst (SQL & BI)
-- **Recommended Salary Band:** INR 9,00,000 - INR 14,50,000 / year
-- **Top Skills to Lead With:** SQL, Python, Power BI, Excel, Tableau
+- **Suggested Job Title:** Data Analyst
+- **Recommended Salary Band:** 1,275,000 INR per annum (Median)
+- **Top Skills to Lead With:** Power BI, SQL, Excel
 
 ## Run Notes
-Clear request; skipped HITL clarification pause. Analysed 24 deduplicated postings with 0 broadening retries.
+Clarifying questions asked: none. Answers given: none. Postings analysed: 29. Retries used: 0. API fetch errors encountered: Adzuna 503 Service Temporarily Unavailable on Data Analyst and BI Analyst searches.

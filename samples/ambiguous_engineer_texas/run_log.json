@@ -1,0 +1,10 @@
+{
+  "raw_request": "Engineer, Texas",
+  "clarifying_questions": [
+    "Could you specify the exact engineering discipline (e.g., Software Engineer, Civil Engineer, DevOps Engineer)?",
+    "Which specific city or metro area in Texas are you targeting (e.g., Austin, Dallas, Houston)?"
+  ],
+  "clarifying_answers": "Backend Software Engineer in Austin, TX, USD",
+  "postings_count": 101,
+  "retry_count": 0
+}

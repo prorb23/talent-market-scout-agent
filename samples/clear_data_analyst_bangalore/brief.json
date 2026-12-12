@@ -1,28 +1,32 @@
 {
-  "summary": "Bangalore shows strong demand for Data Analysts across product and fintech employers, with 24 deduplicated postings analysed. SQL, Python, and Power BI appear in the majority of job descriptions.",
+  "summary": "The demand for Data Analyst roles in Bangalore remains active with key employers like Constructor, Camunda, and Makersite GmbH competing for talent across 29 analysed postings. Salary transparency is low, with only 6.9% of postings disclosing compensation data, establishing a median annual salary of 1,275,000 INR. Core technical requirements focus heavily on analytics and data visualization capabilities including Power BI, SQL, and Excel.",
   "insights": [
     {
-      "finding": "24 active postings found across top employers including Flipkart, Razorpay, and Swiggy.",
+      "finding": "Top hiring employers in Bangalore for Data Analyst positions include Constructor, Camunda, Makersite GmbH, Euromonitor, and Roadsurfer.",
       "confidence": "High",
-      "evidence_postings": 24
+      "evidence_postings": 29
     },
     {
-      "finding": "Median annual compensation among disclosed listings is INR 11,50,000 (middle 50%: INR 9,00,000 - INR 14,50,000; 41.7% salary disclosure).",
-      "confidence": "Medium",
-      "evidence_postings": 10
+      "finding": "Primary skills required in postings include Power BI, SQL, and Excel.",
+      "confidence": "High",
+      "evidence_postings": 1
     },
     {
-      "finding": "SQL (21 postings), Python (17 postings), and Power BI (14 postings) are the top requested skills.",
+      "finding": "Salary transparency is low at 6.9% of postings, showing a median annual salary of 1,275,000 INR.",
       "confidence": "High",
-      "evidence_postings": 24
+      "evidence_postings": 29
     }
   ],
   "recommendations": {
-    "suggested_job_title": "Data Analyst (SQL & BI)",
-    "recommended_salary_band": "INR 9,00,000 - INR 14,50,000 / year",
-    "top_skills_to_lead_with": ["SQL", "Python", "Power BI", "Excel", "Tableau"]
+    "suggested_job_title": "Data Analyst",
+    "recommended_salary_band": "1,275,000 INR per annum (Median)",
+    "top_skills_to_lead_with": [
+      "Power BI",
+      "SQL",
+      "Excel"
+    ]
   },
   "hiring_outlook": "Competitive",
-  "outlook_reason": "High employer demand in Bangalore means clear pay bands and SQL/BI-first titles improve apply conversion.",
-  "run_notes": "Clear request; skipped HITL clarification pause. Analysed 24 deduplicated postings with 0 broadening retries."
+  "outlook_reason": "Strong employer competition in Bangalore combined with low salary transparency (6.9%) requires competitive positioning around core analytics tools.",
+  "run_notes": "Clarifying questions asked: none. Answers given: none. Postings analysed: 29. Retries used: 0. API fetch errors encountered: Adzuna 503 Service Temporarily Unavailable on Data Analyst and BI Analyst searches."
 }

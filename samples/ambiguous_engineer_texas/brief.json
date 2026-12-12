@@ -1,28 +1,34 @@
 {
-  "summary": "Austin, TX has active demand for Backend Software Engineers across cloud and SaaS teams, with 18 deduplicated postings analysed after clarifying role and city. Python, PostgreSQL, and AWS lead employer requirements.",
+  "summary": "The Austin, TX market for Backend Software Engineer roles shows dynamic demand across 101 analyzed postings. Employers in this region maintain high transparency with 100.0% salary disclosure, offering a median annual salary of $158,044 USD. Hiring is anchored by top companies such as Trend Micro, Charles Schwab, and Coinbase.",
   "insights": [
     {
-      "finding": "18 active postings identified in Austin, TX after clarifying 'Engineer, Texas' via HITL pause.",
+      "finding": "Java (11 postings) and Python (8 postings) are the dominant required skills for Backend Software Engineers in Austin, TX.",
       "confidence": "High",
-      "evidence_postings": 18
+      "evidence_postings": 101
     },
     {
-      "finding": "Median annual pay among disclosed postings is USD 138,000 (middle 50%: USD 120,000 - USD 158,000).",
-      "confidence": "Medium",
-      "evidence_postings": 9
+      "finding": "Full compensation transparency is observed with 100.0% salary disclosure, establishing a middle 50% range between $121,112 USD and $195,806 USD around a $158,044 USD median.",
+      "confidence": "High",
+      "evidence_postings": 101
     },
     {
-      "finding": "Python (14 postings), PostgreSQL (11 postings), and AWS (10 postings) are the most requested skills.",
+      "finding": "Key industry employers competing for backend engineering talent include Trend Micro, Charles Schwab, Coinbase, Fathom Management LLC, and Elastic.",
       "confidence": "High",
-      "evidence_postings": 18
+      "evidence_postings": 101
     }
   ],
   "recommendations": {
-    "suggested_job_title": "Backend Software Engineer (Python / AWS)",
-    "recommended_salary_band": "USD 120,000 - USD 158,000 / year",
-    "top_skills_to_lead_with": ["Python", "PostgreSQL", "AWS", "Docker", "TypeScript"]
+    "suggested_job_title": "Backend Software Engineer",
+    "recommended_salary_band": "$121,112 - $195,806 USD (Median: $158,044 USD)",
+    "top_skills_to_lead_with": [
+      "Java",
+      "Python",
+      "TypeScript",
+      "React",
+      "SQL"
+    ]
   },
   "hiring_outlook": "Competitive",
-  "outlook_reason": "Strong SaaS competition in Austin makes transparent salary bands and cloud stack specificity essential.",
-  "run_notes": "Clarifying questions asked: ['Which engineering discipline (e.g. Software, Civil, Mechanical)?', 'Which city in Texas (e.g. Austin, Dallas, Houston)?']. User answered: 'Backend Software Engineer in Austin, TX, USD'. Analysed 18 postings with 0 retries."
+  "outlook_reason": "Active recruitment by well-known tech firms alongside 100.0% salary transparency creates a competitive hiring environment in Austin, TX.",
+  "run_notes": "Clarifying questions asked: exact discipline and specific city metro area. Clarifying answer received: Backend Software Engineer in Austin, TX, USD. Total postings analyzed: 101. Retries used: 0. Fetch errors: 0."
 }
