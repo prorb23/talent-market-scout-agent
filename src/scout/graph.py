@@ -36,24 +36,42 @@ def build_gemini_llm(model_name: str | None = None, temperature: float = 0.1) ->
     )
 
 
+def get_model_chain() -> list[str]:
+    """Return ordered, deduplicated Gemini fallback chain across separate free-tier quotas."""
+    primary = os.getenv("GEMINI_PRIMARY_MODEL", "gemini-3.5-flash")
+    fallback = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+    candidates = [
+        primary,
+        fallback,
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-3.6-flash",
+    ]
+    seen: set[str] = set()
+    chain: list[str] = []
+    for m in candidates:
+        if m and m not in seen:
+            seen.add(m)
+            chain.append(m)
+    return chain
+
+
 def invoke_structured_with_fallback(
     schema: type[Any],
     messages: list[Any],
     llm_factory: Callable[[str | None], Any] = build_gemini_llm,
 ) -> Any:
-    """Invoke primary Gemini model with structured output; fall back on malformed/transient error."""
-    primary_name = os.getenv("GEMINI_PRIMARY_MODEL", "gemini-3.5-flash")
-    fallback_name = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+    """Invoke Gemini models in fallback order with structured output."""
     last_err: Exception | None = None
 
-    for model in (primary_name, fallback_name):
+    for model in get_model_chain():
         try:
             llm = llm_factory(model)
             structured = llm.with_structured_output(schema)
             return structured.invoke(messages)
         except Exception as exc:  # noqa: BLE001
             last_err = exc
-    raise RuntimeError(f"Both primary and fallback models failed: {last_err}") from last_err
+    raise RuntimeError(f"All models in fallback chain failed: {last_err}") from last_err
 
 
 def _safe_get_store():
@@ -188,9 +206,6 @@ def fetch_postings(state: ScoutState) -> dict[str, Any]:
     country_code = plan.get("country_code", "in")
     days_old = plan.get("days_old", 30)
 
-    primary_name = os.getenv("GEMINI_PRIMARY_MODEL", "gemini-3.5-flash")
-    fallback_name = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
-
     collected = list(state.get("postings", []))
     errors = list(state.get("fetch_errors", []))
     tool_calls: list[dict[str, Any]] = []
@@ -199,7 +214,7 @@ def fetch_postings(state: ScoutState) -> dict[str, Any]:
         f"Call the search_jobs tool to gather postings for title_variants={variants}, "
         f"location='{location}', country_code='{country_code}', days_old={days_old}, max_results=50."
     )
-    for model_name in (primary_name, fallback_name):
+    for model_name in get_model_chain():
         try:
             llm = build_gemini_llm(model_name)
             llm_with_tools = llm.bind_tools([search_jobs])
