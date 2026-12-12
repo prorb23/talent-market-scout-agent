@@ -219,7 +219,7 @@ def fetch_postings(state: ScoutState) -> dict[str, Any]:
             }
         ]
 
-    for call in tool_calls:
+    for call in tool_calls[:2]:
         args = call.get("args", {})
         res = search_jobs.invoke(args)
         if res.get("error"):

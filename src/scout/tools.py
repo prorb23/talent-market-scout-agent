@@ -121,7 +121,7 @@ def search_jobs(
             "content-type": "application/json",
         }
         try:
-            with httpx.Client(timeout=12.0) as client:
+            with httpx.Client(timeout=6.0) as client:
                 resp = client.get(url, params=params)
                 resp.raise_for_status()
                 data = resp.json()
@@ -165,7 +165,7 @@ def search_jobs(
 
     # Public no-key fallback: Arbeitnow API
     try:
-        with httpx.Client(timeout=12.0) as client:
+        with httpx.Client(timeout=6.0) as client:
             resp = client.get("https://www.arbeitnow.com/api/job-board-api")
             resp.raise_for_status()
             raw_jobs = resp.json().get("data", [])
